@@ -1,0 +1,124 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and progress",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "student"] },
+        "displayName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "Educational course metadata",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "thumbnail": { "type": "string" },
+        "difficulty": { "type": "string", "enum": ["beginner", "intermediate", "expert"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description"]
+    },
+    "Lesson": {
+      "title": "Lesson",
+      "description": "Individual lesson content",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "level": { "type": "string", "enum": ["easy", "intermediate", "difficult"] },
+        "order": { "type": "integer" },
+        "videoUrl": { "type": "string" },
+        "imageUrl": { "type": "string" }
+      },
+      "required": ["title", "content", "level", "order"]
+    },
+    "Evaluation": {
+      "title": "Evaluation",
+      "description": "Quiz or Exam between levels",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["quiz", "final"] },
+        "afterLevel": { "type": "string", "enum": ["easy", "intermediate", "difficult"] },
+        "questions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "question": { "type": "string" },
+              "options": { "type": "array", "items": { "type": "string" } },
+              "correctAnswer": { "type": "integer" },
+              "explanation": { "type": "string" }
+            }
+          }
+        }
+      },
+      "required": ["type", "questions"]
+    },
+    "Progress": {
+      "title": "Progress",
+      "description": "User's progress in a specific course",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "courseId": { "type": "string" },
+        "completedLessons": { "type": "array", "items": { "type": "string" } },
+        "currentLevel": { "type": "string", "enum": ["easy", "intermediate", "difficult"] },
+        "quizScores": { "type": "object" },
+        "isFinished": { "type": "boolean" },
+        "certificateId": { "type": "string" },
+        "lastUpdated": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "courseId"]
+    },
+    "Certificate": {
+      "title": "Certificate",
+      "description": "Course completion certificate",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "courseId": { "type": "string" },
+        "courseTitle": { "type": "string" },
+        "completionDate": { "type": "string", "format": "date-time" },
+        "verificationCode": { "type": "string" }
+      },
+      "required": ["userId", "courseId", "userName", "courseTitle", "completionDate", "verificationCode"]
+    }
+  },
+  "firestore": {
+    "users": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "courses": {
+      "schema": "Course",
+      "description": "Main courses collection"
+    },
+    "courses/{courseId}/lessons": {
+      "schema": "Lesson",
+      "description": "Lessons for a course"
+    },
+    "courses/{courseId}/evaluations": {
+      "schema": "Evaluation",
+      "description": "Quizzes and final exams for a course"
+    },
+    "progress": {
+      "schema": "Progress",
+      "description": "User progress across all courses"
+    },
+    "certificates": {
+      "schema": "Certificate",
+      "description": "Publicly verifiable course certificates"
+    }
+  }
+}

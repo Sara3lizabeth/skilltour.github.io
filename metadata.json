@@ -1,0 +1,8 @@
+{
+  "name": "Skilltour",
+  "description": "Una plataforma de formación profesional técnica avanzada.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
